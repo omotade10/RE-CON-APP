@@ -3,31 +3,25 @@ import SwiftUI
 import UIKit
 
 enum ReconTheme {
-    static let canvas = Color(red: 0.025, green: 0.027, blue: 0.035)
-    static let surface = Color(red: 0.095, green: 0.112, blue: 0.125)
-    static let raisedSurface = Color(red: 0.135, green: 0.158, blue: 0.178)
+    static let canvas = Color(white: 9 / 255)
+    static let surface = Color(white: 0.09)
+    static let raisedSurface = Color(white: 0.15)
     static let stroke = Color.white.opacity(0.10)
-    static let accent = Color(red: 0.13, green: 0.76, blue: 0.67)
-    static let accentBright = Color(red: 0.22, green: 0.86, blue: 0.74)
-    static let accentSoft = Color(red: 0.05, green: 0.22, blue: 0.20)
-    static let success = Color(red: 0.22, green: 0.78, blue: 0.52)
-    static let warmWhite = Color(red: 0.965, green: 0.97, blue: 0.955)
-    static let mutedRed = Color(red: 0.08, green: 0.39, blue: 0.34)
+    static let accent = Color("AccentColor")
+    static let accentBright = Color(red: 1, green: 81 / 255, blue: 81 / 255)
+    static let buttonFill = Color(red: 211 / 255, green: 34 / 255, blue: 34 / 255)
+    static let accentSoft = Color(red: 0.23, green: 0.055, blue: 0.055)
+    static let success = accentBright
+    static let warmWhite = Color.white
+    static let mutedRed = Color(red: 0.73, green: 0.17, blue: 0.17)
 
     static func progressColor(_ progress: Double) -> Color {
         let value = min(max(progress, 0), 1)
-        let darkTeal = (r: 0.05, g: 0.40, b: 0.36)
-        let brightTeal = (r: 0.22, g: 0.86, b: 0.74)
-        let darkGreen = (r: 0.08, g: 0.42, b: 0.22)
-        let brightGreen = (r: 0.20, g: 0.85, b: 0.40)
-        let isFirstHalf = value <= 0.5
-        let start = isFirstHalf ? darkTeal : darkGreen
-        let end = isFirstHalf ? brightTeal : brightGreen
-        let amount = isFirstHalf ? value * 2 : (value - 0.5) * 2
+        let highlight = 0.24 + 0.36 * value
         return Color(
-            red: start.r + (end.r - start.r) * amount,
-            green: start.g + (end.g - start.g) * amount,
-            blue: start.b + (end.b - start.b) * amount
+            red: 0.87 + 0.13 * value,
+            green: highlight,
+            blue: highlight
         )
     }
 }

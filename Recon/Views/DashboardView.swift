@@ -732,7 +732,7 @@ struct DashboardView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
             }
             .font(.subheadline.weight(.bold))
         }
@@ -812,7 +812,7 @@ struct DashboardView: View {
                         .font(.body.weight(.bold))
                         .foregroundStyle(.white)
                         .frame(width: 44, height: 44)
-                        .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Save weight")
@@ -861,7 +861,7 @@ private enum HomeObjectiveStatus: Equatable {
     var tint: Color {
         switch self {
         case .active: ReconTheme.accentBright
-        case .complete: .green
+        case .complete: ReconTheme.success
         case .rest: ReconTheme.warmWhite
         case .pending, .missing: .secondary
         }
@@ -931,7 +931,7 @@ private struct NextActionButton: View {
                     .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(ReconTheme.accent, in: Circle())
+                    .background(ReconTheme.buttonFill, in: Circle())
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Next action")
                         .font(.caption2.weight(.bold))
@@ -1155,7 +1155,7 @@ struct BodyProgressDetailView: View {
             Button("ADD") { showsCheckIn = true }
                 .font(.caption.weight(.bold))
                 .buttonStyle(.borderedProminent)
-                .tint(ReconTheme.accent)
+                .tint(ReconTheme.buttonFill)
         }
         .padding(.vertical, 12)
         .overlay(alignment: .bottom) { Divider() }
@@ -1200,7 +1200,7 @@ struct BodyProgressDetailView: View {
                 )
                 Button("Add check-in") { showsCheckIn = true }
                     .buttonStyle(.borderedProminent)
-                    .tint(ReconTheme.accent)
+                    .tint(ReconTheme.buttonFill)
                     .frame(maxWidth: .infinity)
             }
 
@@ -1220,7 +1220,7 @@ struct BodyProgressDetailView: View {
                 )
                 Button("Create baseline") { showsCheckIn = true }
                     .buttonStyle(.borderedProminent)
-                    .tint(ReconTheme.accent)
+                    .tint(ReconTheme.buttonFill)
             } else {
                 ForEach(checkIns) { checkIn in
                     BodyCheckInHistoryRow(
@@ -1353,7 +1353,7 @@ private struct BodyCheckInView: View {
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(.white)
-                    .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .disabled(!canSave)
                     .opacity(canSave ? 1 : 0.45)
                 }
@@ -1809,7 +1809,7 @@ private struct HomeWorkoutItemRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: isComplete ? "checkmark.circle.fill" : "chevron.right")
-                .foregroundStyle(isComplete ? Color.green : Color.secondary)
+                .foregroundStyle(isComplete ? ReconTheme.success : Color.secondary)
                 .frame(width: 24)
         }
         .padding(.vertical, 10)
@@ -1954,7 +1954,7 @@ private struct QuestPathRow: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 12)
                 .frame(height: 38)
-                .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay(alignment: .bottom) {
                     Rectangle()
                         .fill(ReconTheme.mutedRed)

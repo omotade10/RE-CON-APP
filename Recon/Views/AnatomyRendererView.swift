@@ -241,8 +241,8 @@ private struct ReconMuscleMapFigure: View {
 
     private func highlightColor(for priorityLevel: Double) -> Color {
         priorityLevel >= 1.5
-            ? Color(red: 1, green: 0.34, blue: 0.30)
-            : ReconTheme.accentBright
+            ? ReconTheme.accentBright
+            : ReconTheme.mutedRed
     }
 
     private func muscles(for region: MuscleRegion) -> [Muscle] {
@@ -303,11 +303,11 @@ private struct AnatomyTapTarget: Identifiable {
 
 private enum AnatomyIllustration {
     static let designSize = CGSize(width: 300, height: 500)
-    private static let base = Color(red: 0.15, green: 0.15, blue: 0.17)
-    private static let raised = Color(red: 0.21, green: 0.21, blue: 0.24)
+    private static let base = Color(white: 0.15)
+    private static let raised = Color(white: 0.21)
     private static let outline = Color.white.opacity(0.44)
     private static let detail = Color.white.opacity(0.22)
-    private static let accent = Color(red: 0.22, green: 0.86, blue: 0.74)
+    private static let accent = ReconTheme.accentBright
 
     struct Layout {
         var scale: CGFloat

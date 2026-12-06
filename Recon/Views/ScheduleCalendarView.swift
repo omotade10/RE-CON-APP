@@ -893,7 +893,7 @@ struct ScheduleCalendarView: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(ReconTheme.stroke)
                     Capsule()
-                        .fill(stepProgress >= 1 ? Color.green : ReconTheme.accentBright)
+                        .fill(stepProgress >= 1 ? ReconTheme.success : ReconTheme.accentBright)
                         .frame(width: proxy.size.width * stepProgress)
                 }
             }
@@ -1545,7 +1545,7 @@ private enum CalendarExecutionPalette {
     static func fill(for level: CalendarExecutionLevel) -> Color {
         switch level {
         case .rest, .none:
-            Color(red: 0.075, green: 0.075, blue: 0.085)
+            ReconTheme.surface
         case .started:
             Color(red: 0.16, green: 0.025, blue: 0.04)
         case .building:
@@ -1557,7 +1557,7 @@ private enum CalendarExecutionPalette {
         case .nearlyThere:
             Color(red: 0.79, green: 0.12, blue: 0.17)
         case .complete:
-            Color(red: 0.94, green: 0.19, blue: 0.24)
+            ReconTheme.accent
         }
     }
 }
@@ -1951,9 +1951,9 @@ private struct CalendarActivityRow: View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(tint)
+                .foregroundStyle(event.color)
                 .frame(width: 36, height: 36)
-                .background(tint.opacity(0.12), in: Circle())
+                .background(event.color.opacity(0.12), in: Circle())
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(event.title)
@@ -1984,10 +1984,6 @@ private struct CalendarActivityRow: View {
         case .workout: "figure.strengthtraining.traditional"
         case .healthWorkout: "applewatch"
         }
-    }
-
-    private var tint: Color {
-        event.kind == .completion ? .green : event.color
     }
 }
 
@@ -2127,7 +2123,7 @@ private enum ScheduleEventFactory {
                 durationHours: 0.38,
                 title: completion.itemTitle,
                 subtitle: completion.status == .done ? "Marked done" : "Marked missed",
-                color: completion.status == .done ? .green : ReconTheme.accentBright,
+                color: completion.status == .done ? ReconTheme.success : ReconTheme.accentBright,
                 isAllDay: false,
                 kind: .completion
             )

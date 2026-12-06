@@ -519,6 +519,7 @@ private struct ReconMainTabBar: View {
                     VStack(spacing: 4) {
                         Image(systemName: selection == tab ? selectedIcon : icon)
                             .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(selection == tab ? ReconTheme.accent : ReconMainChrome.secondary)
                             .frame(height: 22)
                         Text(title)
                             .font(.system(size: 9.5, weight: .bold))

@@ -292,7 +292,7 @@ private struct WorkoutSetLoggerView: View {
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(.white)
-                    .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                    .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
                     .disabled(!canSave)
                     .opacity(canSave ? 1 : 0.45)
                 }

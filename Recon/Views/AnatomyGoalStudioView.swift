@@ -292,7 +292,7 @@ struct AnatomyGoalStudioView: View {
                         Image(systemName: angleIcon(angle))
                             .frame(maxWidth: .infinity, minHeight: 42)
                             .foregroundStyle(selectedAngle == angle ? .white : .secondary)
-                            .background(selectedAngle == angle ? ReconTheme.accent : Color.clear, in: Circle())
+                            .background(selectedAngle == angle ? ReconTheme.buttonFill : Color.clear, in: Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(angle.title + " anatomy view")
@@ -719,7 +719,7 @@ private struct AnatomyPhotoSlot: View {
             } else if validation?.isValid == true {
                 Label("Ready", systemImage: "checkmark.circle.fill")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(ReconTheme.success)
             } else if let cameraMessage {
                 Text(cameraMessage)
                     .font(.caption2)
@@ -748,7 +748,7 @@ private struct AnatomyPhotoSlot: View {
     }
 
     private var borderColor: Color {
-        if validation?.isValid == true { return .green.opacity(0.7) }
+        if validation?.isValid == true { return ReconTheme.success.opacity(0.7) }
         if validation?.issues.isEmpty == false { return ReconTheme.accentBright }
         return Color.white.opacity(0.18)
     }
@@ -864,6 +864,6 @@ private struct ReconActionLabel: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, minHeight: 52)
-        .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+        .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
     }
 }

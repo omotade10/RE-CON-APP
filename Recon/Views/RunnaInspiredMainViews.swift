@@ -5,17 +5,16 @@ import UniformTypeIdentifiers
 import UserNotifications
 
 enum ReconMainChrome {
-    static let canvas = Color(red: 24.0 / 255.0, green: 27.0 / 255.0, blue: 33.0 / 255.0)
-    static let card = Color(red: 37.0 / 255.0, green: 43.0 / 255.0, blue: 52.0 / 255.0)
-    // Pixel-matched to the Runna Today/calendar surface from the 1170 × 2532 reference.
-    static let header = Color(red: 36.0 / 255.0, green: 43.0 / 255.0, blue: 53.0 / 255.0)
-    static let secondary = Color(red: 148.0 / 255.0, green: 163.0 / 255.0, blue: 184.0 / 255.0)
-    static let subdued = Color(red: 68.0 / 255.0, green: 79.0 / 255.0, blue: 95.0 / 255.0)
-    static let border = Color(red: 68.0 / 255.0, green: 79.0 / 255.0, blue: 95.0 / 255.0)
-    static let primary = Color(red: 226.0 / 255.0, green: 232.0 / 255.0, blue: 240.0 / 255.0)
-    static let info = Color(red: 75.0 / 255.0, green: 139.0 / 255.0, blue: 225.0 / 255.0)
-    static let cardio = Color(red: 53.0 / 255.0, green: 190.0 / 255.0, blue: 199.0 / 255.0)
-    static let success = Color(red: 104.0 / 255.0, green: 194.0 / 255.0, blue: 91.0 / 255.0)
+    static let canvas = ReconTheme.canvas
+    static let card = ReconTheme.surface
+    static let header = ReconTheme.raisedSurface
+    static let secondary = Color(white: 0.72)
+    static let subdued = Color(white: 0.32)
+    static let border = subdued
+    static let primary = ReconTheme.warmWhite
+    static let info = ReconTheme.accentBright
+    static let cardio = ReconTheme.accent
+    static let success = ReconTheme.success
 }
 
 private struct ReconTodayAnnouncement: Identifiable {
@@ -55,11 +54,9 @@ private struct ReconTodayContentBackdrop: View {
     var body: some View {
         LinearGradient(
             stops: [
-                .init(color: Color(red: 46.0 / 255.0, green: 44.0 / 255.0, blue: 41.0 / 255.0), location: 0.00),
-                .init(color: Color(red: 42.0 / 255.0, green: 41.0 / 255.0, blue: 40.0 / 255.0), location: 0.13),
-                .init(color: Color(red: 31.0 / 255.0, green: 32.0 / 255.0, blue: 34.0 / 255.0), location: 0.40),
-                .init(color: ReconMainChrome.canvas, location: 0.62),
-                .init(color: ReconMainChrome.canvas, location: 1.00)
+                .init(color: ReconTheme.raisedSurface, location: 0.00),
+                .init(color: ReconTheme.surface, location: 0.13),
+                .init(color: ReconTheme.canvas, location: 0.62)
             ],
             startPoint: .top,
             endPoint: .bottom
@@ -71,21 +68,21 @@ private struct ReconHeartEyesIcon: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color(red: 1.0, green: 0.78, blue: 0.10))
+                .fill(ReconTheme.warmWhite)
 
             HStack(spacing: 2) {
                 Image(systemName: "heart.fill")
                 Image(systemName: "heart.fill")
             }
             .font(.system(size: 6, weight: .black))
-            .foregroundStyle(Color(red: 0.93, green: 0.08, blue: 0.18))
+            .foregroundStyle(ReconTheme.accent)
             .offset(y: -3)
 
             Path { path in
                 path.move(to: CGPoint(x: 2, y: 1))
                 path.addQuadCurve(to: CGPoint(x: 12, y: 1), control: CGPoint(x: 7, y: 7))
             }
-            .stroke(Color(red: 0.34, green: 0.16, blue: 0.06), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+            .stroke(ReconTheme.canvas, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
             .frame(width: 14, height: 6)
             .offset(y: 4)
         }
@@ -98,11 +95,10 @@ private struct ReconRestDayBackdrop: View {
     var body: some View {
         LinearGradient(
             stops: [
-                .init(color: Color(red: 22.0 / 255.0, green: 78.0 / 255.0, blue: 143.0 / 255.0), location: 0.00),
-                .init(color: Color(red: 20.0 / 255.0, green: 57.0 / 255.0, blue: 105.0 / 255.0), location: 0.30),
-                .init(color: Color(red: 21.0 / 255.0, green: 35.0 / 255.0, blue: 57.0 / 255.0), location: 0.58),
-                .init(color: ReconMainChrome.canvas, location: 0.88),
-                .init(color: ReconMainChrome.canvas, location: 1.00)
+                .init(color: ReconTheme.mutedRed, location: 0.00),
+                .init(color: ReconTheme.accentSoft, location: 0.30),
+                .init(color: ReconTheme.surface, location: 0.58),
+                .init(color: ReconMainChrome.canvas, location: 0.88)
             ],
             startPoint: .top,
             endPoint: .bottom
@@ -2434,7 +2430,7 @@ struct ReconActivitiesView: View {
                             title: "Steps",
                             subtitle: "Your last 20 weeks",
                             dailyActivity: dailyStepLevels,
-                            accentColor: Color(red: 0.93, green: 0.08, blue: 0.18),
+                            accentColor: ReconTheme.accent,
                             highlightText: stepAverageText,
                             highlightIcon: "figure.walk",
                             primaryValue: "\(trackedStepDays)",
@@ -2783,7 +2779,7 @@ private struct ActivityDetailSheet: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: destination == .training ? "dumbbell.fill" : "figure.walk")
                 .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(destination == .training ? ReconTheme.accentBright : Color(red: 0.93, green: 0.08, blue: 0.18))
+                .foregroundStyle(destination == .training ? ReconTheme.accentBright : ReconTheme.accent)
                 .frame(width: 34, height: 34)
                 .background(ReconMainChrome.canvas.opacity(0.65), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
@@ -2895,7 +2891,7 @@ private struct StepHistoryRow: View {
                     ZStack(alignment: .leading) {
                         Capsule().fill(ReconMainChrome.border.opacity(0.65))
                         Capsule()
-                            .fill(Color(red: 0.93, green: 0.08, blue: 0.18))
+                            .fill(ReconTheme.accent)
                             .frame(width: proxy.size.width * progress)
                     }
                 }
@@ -3745,22 +3741,22 @@ private struct ReconRestDayEmblem: View {
             Image(systemName: "hexagon.fill")
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(Color(red: 92.0 / 255.0, green: 141.0 / 255.0, blue: 216.0 / 255.0).opacity(0.16))
+                .foregroundStyle(ReconTheme.accentBright.opacity(0.16))
 
             Image(systemName: "hexagon.fill")
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(Color(red: 91.0 / 255.0, green: 140.0 / 255.0, blue: 219.0 / 255.0).opacity(0.25))
+                .foregroundStyle(ReconTheme.accentBright.opacity(0.25))
                 .padding(16)
 
             Image(systemName: "hexagon.fill")
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(Color(red: 99.0 / 255.0, green: 143.0 / 255.0, blue: 225.0 / 255.0).opacity(0.68))
+                .foregroundStyle(ReconTheme.accentBright.opacity(0.68))
                 .padding(34)
 
             Circle()
-                .fill(Color(red: 111.0 / 255.0, green: 153.0 / 255.0, blue: 232.0 / 255.0).opacity(0.75))
+                .fill(ReconTheme.accentBright.opacity(0.75))
                 .frame(width: 18, height: 18)
         }
         .accessibilityHidden(true)
@@ -3803,21 +3799,16 @@ private struct ReconRecoveryInsightCard: View {
 }
 
 private enum ReconWorkoutIntensityScale {
-    private typealias RGB = (red: Double, green: Double, blue: Double)
-
-    private static let workoutGreen: RGB = (105 / 255, 198 / 255, 82 / 255)
-
-    static func color(_: Double) -> Color {
-        color(from: workoutGreen)
+    static func color(_ intensity: Double) -> Color {
+        ReconTheme.progressColor(intensity)
     }
 
-    static func gradient(_: Double) -> LinearGradient {
-        let base = workoutGreen
-        return LinearGradient(
+    static func gradient(_ intensity: Double) -> LinearGradient {
+        LinearGradient(
             stops: [
-                .init(color: color(from: mix(base, with: (1, 1, 1), amount: 0.22)), location: 0),
-                .init(color: color(from: base), location: 0.48),
-                .init(color: color(from: mix(base, with: (0, 0, 0), amount: 0.24)), location: 1)
+                .init(color: ReconTheme.accentBright, location: 0),
+                .init(color: color(intensity), location: 0.48),
+                .init(color: ReconTheme.mutedRed, location: 1)
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -3831,23 +3822,6 @@ private enum ReconWorkoutIntensityScale {
         case ..<0.75: "Hard workout"
         default: "Very hard workout"
         }
-    }
-
-    private static func interpolate(from: RGB, to: RGB, progress: Double) -> RGB {
-        let amount = min(max(progress, 0), 1)
-        return (
-            red: from.red + (to.red - from.red) * amount,
-            green: from.green + (to.green - from.green) * amount,
-            blue: from.blue + (to.blue - from.blue) * amount
-        )
-    }
-
-    private static func mix(_ from: RGB, with to: RGB, amount: Double) -> RGB {
-        interpolate(from: from, to: to, progress: amount)
-    }
-
-    private static func color(from rgb: RGB) -> Color {
-        Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
     }
 }
 

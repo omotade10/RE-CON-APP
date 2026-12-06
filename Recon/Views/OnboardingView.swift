@@ -19,8 +19,12 @@ struct WelcomeView: View {
                     .frame(width: proxy.size.width, height: proxy.size.height)
                     .zIndex(0)
 
-                Color.black.opacity(0.12)
-                    .frame(width: proxy.size.width, height: proxy.size.height)
+                LinearGradient(
+                    colors: [ReconTheme.canvas.opacity(0.68), ReconTheme.accentSoft.opacity(0.42)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .frame(width: proxy.size.width, height: proxy.size.height)
 
                 LinearGradient(
                     stops: [
@@ -39,10 +43,15 @@ struct WelcomeView: View {
                         .frame(height: proxy.size.height * 0.24)
 
                     VStack(spacing: 10) {
-                        (Text("re").foregroundColor(.white)
-                            + Text("’").foregroundColor(.white)
-                            + Text("con").foregroundColor(.white))
+                        Image("ReconLogo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 56, height: 56)
+                            .accessibilityHidden(true)
+
+                        Text("RE’CON")
                             .font(.custom("ChalkboardSE-Regular", fixedSize: 54))
+                            .foregroundStyle(.white)
 
                         (Text("Build your ").foregroundColor(.white.opacity(0.86))
                             + Text("best").foregroundColor(ReconTheme.accentBright)
@@ -58,14 +67,18 @@ struct WelcomeView: View {
                         Button { showsTour = true } label: {
                             Text("Take a quick tour")
                                 .font(.headline.weight(.semibold))
-                                .foregroundStyle(Color.black.opacity(0.72))
+                                .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 48)
-                                .background(Color.white.opacity(0.76), in: Capsule())
+                                .background(ReconTheme.buttonFill, in: Capsule())
                         }
                         .buttonStyle(.plain)
 
                         appleAccessButton
+                            .overlay {
+                                Capsule().strokeBorder(.white.opacity(0.24), lineWidth: 1)
+                                    .allowsHitTesting(false)
+                            }
                     }
                     .padding(.bottom, max(proxy.safeAreaInsets.bottom, 34) + 42)
                 }
@@ -367,7 +380,7 @@ private struct TourPlanPreview: View {
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                    .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
 
                 Label("Bulk", systemImage: "arrow.up.right")
                     .font(.subheadline.weight(.bold))
@@ -944,7 +957,7 @@ struct OnboardingView: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(LiftingOnboardingStyle.progressTrack)
                     Capsule()
-                        .fill(LiftingOnboardingStyle.primaryText)
+                        .fill(LiftingOnboardingStyle.accent)
                         .frame(width: proxy.size.width * onboardingProgress)
                         .animation(.snappy(duration: 0.25), value: step)
                 }
@@ -2890,9 +2903,9 @@ private struct LegacyOnboardingView: View {
 
     private var onboardingHeader: some View {
         VStack(spacing: 14) {
-            (Text("re").foregroundStyle(ReconTheme.warmWhite)
-                + Text("'").foregroundStyle(ReconTheme.accentBright)
-                + Text("con").foregroundStyle(ReconTheme.warmWhite))
+            (Text("RE").foregroundStyle(ReconTheme.warmWhite)
+                + Text("’").foregroundStyle(ReconTheme.accentBright)
+                + Text("CON").foregroundStyle(ReconTheme.warmWhite))
                 .font(.system(size: 22, weight: .black))
                 .accessibilityLabel("Recon")
 
@@ -3500,7 +3513,7 @@ private struct LegacyOnboardingView: View {
                                     .foregroundStyle(trainingDays.count == count ? ReconTheme.warmWhite : .secondary)
                                     .frame(maxWidth: .infinity, minHeight: 46)
                                     .background(
-                                        trainingDays.count == count ? ReconTheme.accent : Color.clear,
+                                        trainingDays.count == count ? ReconTheme.buttonFill : Color.clear,
                                         in: RoundedRectangle(cornerRadius: 8, style: .continuous)
                                     )
                                     .overlay {
@@ -4669,10 +4682,10 @@ extension GoalPaceDifficulty {
 
     var color: Color {
         switch self {
-        case .easy: Color(red: 0.22, green: 0.76, blue: 0.39)
-        case .medium: Color(red: 0.25, green: 0.55, blue: 0.95)
-        case .hard: Color(red: 0.96, green: 0.53, blue: 0.16)
-        case .elite: ReconTheme.accentBright
+        case .easy: Color(red: 1, green: 0.68, blue: 0.68)
+        case .medium: Color(red: 1, green: 0.48, blue: 0.48)
+        case .hard: ReconTheme.accentBright
+        case .elite: ReconTheme.accent
         }
     }
 
@@ -4814,7 +4827,7 @@ private struct OnboardingCurrentGoalPicker: View {
                 .font(.caption.weight(.bold))
                 .foregroundStyle(isSelected ? ReconTheme.warmWhite : .secondary)
                 .frame(maxWidth: .infinity, minHeight: 32)
-                .background(isSelected ? ReconTheme.accent : Color.clear, in: Capsule())
+                .background(isSelected ? ReconTheme.buttonFill : Color.clear, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -5114,7 +5127,7 @@ private struct OnboardingFocusTile: View {
             .frame(height: height)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isSelected ? ReconTheme.accent : ReconTheme.canvas)
+                    .fill(isSelected ? ReconTheme.buttonFill : ReconTheme.canvas)
             )
             .overlay {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -5870,7 +5883,7 @@ private struct PreferredSportPicker: View {
                             .font(.headline.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 54)
-                            .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
@@ -6070,7 +6083,7 @@ private struct TargetWeightControl: View {
             } else {
                 Label("Recon can’t create a safe \(goal.title.lowercased()) target from these body details.", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(ReconTheme.accentBright)
             }
         }
         .onAppear {
@@ -6148,7 +6161,7 @@ private struct OnboardingSegmentedControl<Option: Hashable>: View {
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(selection == option ? ReconTheme.warmWhite : .secondary)
                         .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(selection == option ? ReconTheme.accent : Color.clear)
+                        .background(selection == option ? ReconTheme.buttonFill : Color.clear)
                         .overlay {
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
                                 .stroke(selection == option ? ReconTheme.accentBright : Color.white.opacity(0.14), lineWidth: 1)
@@ -6267,9 +6280,9 @@ private struct ReconPrimaryButton: View {
                 Image(systemName: systemImage)
             }
             .font(.headline.weight(.bold))
-            .foregroundStyle(ReconTheme.canvas)
+            .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(ReconTheme.warmWhite, in: Capsule())
+            .background(ReconTheme.buttonFill, in: Capsule())
         }
         .buttonStyle(.plain)
     }
@@ -6321,7 +6334,7 @@ struct WeekdayPicker: View {
                         .foregroundStyle(selection.contains(day.0) ? .white : .secondary)
                         .frame(maxWidth: .infinity)
                         .aspectRatio(1, contentMode: .fit)
-                        .background(selection.contains(day.0) ? ReconTheme.accent : Color.clear, in: Circle())
+                        .background(selection.contains(day.0) ? ReconTheme.buttonFill : Color.clear, in: Circle())
                         .overlay {
                             Circle()
                                 .stroke(selection.contains(day.0) ? ReconTheme.accentBright : Color.white.opacity(0.16), lineWidth: 1)
@@ -6338,14 +6351,14 @@ struct WeekdayPicker: View {
 
 private enum LiftingOnboardingStyle {
     static let canvas = ReconTheme.canvas
-    static let surface = Color(red: 0.15, green: 0.175, blue: 0.215)
-    static let pill = Color(red: 0.22, green: 0.25, blue: 0.30)
-    static let progressTrack = Color(red: 0.25, green: 0.29, blue: 0.35)
+    static let surface = ReconTheme.surface
+    static let pill = ReconTheme.raisedSurface
+    static let progressTrack = Color(white: 0.28)
     static let accent = ReconTheme.accentBright
-    static let primaryText = Color(red: 0.91, green: 0.93, blue: 0.97)
-    static let secondaryText = Color(red: 0.80, green: 0.82, blue: 0.86)
-    static let tertiaryText = Color(red: 0.49, green: 0.56, blue: 0.66)
-    static let cardStroke = Color(red: 0.31, green: 0.35, blue: 0.42)
+    static let primaryText = ReconTheme.warmWhite
+    static let secondaryText = Color(white: 0.82)
+    static let tertiaryText = Color(white: 0.62)
+    static let cardStroke = Color.white.opacity(0.20)
     static let titleFont = Font.system(size: 24, weight: .bold)
 }
 
@@ -6963,29 +6976,6 @@ private extension LiftingPlanPreset {
         case .strongForLife: "12-week blocks"
         }
     }
-
-    var badgeColor: Color {
-        switch self {
-        case .foundations: LiftingOnboardingStyle.accent
-        case .leanStrength: Color(red: 0.20, green: 0.76, blue: 0.49)
-        case .controlledBuild: Color(red: 0.22, green: 0.53, blue: 0.95)
-        case .hypertrophyBuilder: Color(red: 0.82, green: 0.26, blue: 0.38)
-        case .strengthBase: Color(red: 0.96, green: 0.48, blue: 0.13)
-        case .returnToLifting: Color(red: 0.28, green: 0.70, blue: 0.39)
-        case .bodyRecomp: Color(red: 0.58, green: 0.34, blue: 0.93)
-        case .consistency: LiftingOnboardingStyle.accent
-        case .powerbuilding, .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject:
-            Color(red: 0.93, green: 0.34, blue: 0.22)
-        case .highVolumeHypertrophy, .lowerBodyGlutes, .upperBodyBuilder, .backWidth, .chestShouldersArms:
-            Color(red: 0.72, green: 0.30, blue: 0.84)
-        case .express30, .weekendStrength, .dumbbellOnly, .homeStrength, .machineConfidence, .travelStrength:
-            Color(red: 0.20, green: 0.66, blue: 0.72)
-        case .athleticStrengthPower:
-            Color(red: 0.96, green: 0.56, blue: 0.13)
-        case .strongForLife:
-            Color(red: 0.30, green: 0.72, blue: 0.42)
-        }
-    }
 }
 
 private enum LiftingPlanPhotoTheme {
@@ -7303,16 +7293,16 @@ private struct LiftingOnboardingButton: View {
             HStack(spacing: 10) {
                 if showsProgress {
                     ProgressView()
-                        .tint(LiftingOnboardingStyle.canvas)
+                        .tint(.white)
                 }
                 Text(title)
                     .font(.system(size: 18, weight: .semibold))
             }
-            .foregroundStyle(isEnabled ? LiftingOnboardingStyle.canvas : LiftingOnboardingStyle.tertiaryText)
+            .foregroundStyle(isEnabled ? .white : LiftingOnboardingStyle.tertiaryText)
             .frame(maxWidth: .infinity)
             .frame(height: 50)
             .background(
-                isEnabled ? Color.white : LiftingOnboardingStyle.surface,
+                isEnabled ? ReconTheme.buttonFill : LiftingOnboardingStyle.surface,
                 in: Capsule()
             )
         }
@@ -7602,14 +7592,14 @@ private struct LiftingPlanBadge: View {
             LiftingShieldShape()
                 .fill(
                     LinearGradient(
-                        colors: [preset.badgeColor.opacity(0.95), .black],
+                        colors: [LiftingOnboardingStyle.accent.opacity(0.95), .black],
                         startPoint: .top,
                         endPoint: .bottom
                     )
                 )
                 .overlay {
                     LiftingShieldShape()
-                        .stroke(preset.badgeColor, lineWidth: max(size * 0.045, 3))
+                        .stroke(LiftingOnboardingStyle.accent, lineWidth: max(size * 0.045, 3))
                 }
             Text(preset.badgeCode)
                 .font(.system(size: size * (preset.badgeCode.count > 2 ? 0.29 : 0.36), weight: .black))
@@ -7858,7 +7848,7 @@ private struct LiftingProgramRoadmap: View {
             ForEach(program.blocks) { block in
                 HStack(alignment: .top, spacing: 12) {
                     Circle()
-                        .fill(block.isRecovery ? Color.green : LiftingOnboardingStyle.accent)
+                        .fill(block.isRecovery ? LiftingOnboardingStyle.secondaryText : LiftingOnboardingStyle.accent)
                         .frame(width: 9, height: 9)
                         .padding(.top, 5)
                     VStack(alignment: .leading, spacing: 3) {

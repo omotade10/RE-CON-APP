@@ -97,7 +97,7 @@ struct PlanSampleGallery: View {
                     ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                         VStack(alignment: .leading, spacing: 5) {
                             Text(item.title).font(.subheadline.weight(.semibold))
-                            Text(item.prescriptionSummary()).font(.subheadline).foregroundStyle(.mint)
+                            Text(item.prescriptionSummary()).font(.subheadline).foregroundStyle(ReconTheme.accentBright)
                             Text("Rest \(item.recommendedRestSeconds)s · \(item.targetRepsInReserve ?? 3) reps in reserve")
                                 .font(.caption).foregroundStyle(.secondary)
                         }.padding(.vertical, 5)

@@ -187,7 +187,7 @@ private struct LegacyFoodLogView: View {
                 }
             }
 
-            ReconProgressMeter(progress: calorieProgress, tint: caloriesRemaining >= 0 ? ReconTheme.accentBright : .orange)
+            ReconProgressMeter(progress: calorieProgress, tint: caloriesRemaining >= 0 ? ReconTheme.accentBright : ReconTheme.accent)
 
             VStack(spacing: 10) {
                 MacroMiniProgress(title: "Protein", current: Int(totals.proteinGrams.rounded()), target: target.macros.proteinGrams)
@@ -545,7 +545,7 @@ private struct NutritionAdherenceDetailSheet: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Tracked days")
                                 .font(.system(size: 15, weight: .bold))
-                            Text("Deeper orange means your logged calories landed closer to that day’s plan target.")
+                            Text("Brighter red means your logged calories landed closer to that day’s plan target.")
                                 .font(.system(size: 12))
                                 .foregroundStyle(ReconMainChrome.secondary)
                         }
@@ -1073,9 +1073,12 @@ struct FoodLogView: View {
 
     private var pageHeader: some View {
         HStack(spacing: 7) {
-            Image(systemName: "apple.logo")
-                .font(.system(size: 17, weight: .bold))
-            Text("Recon")
+            Image("ReconLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 20, height: 20)
+                .accessibilityHidden(true)
+            Text("RE’CON")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
             Spacer()
             Button {
@@ -1184,21 +1187,18 @@ struct FoodLogView: View {
                     title: "Protein",
                     current: Int(summary.totals.proteinGrams.rounded()),
                     target: summary.target.proteinGrams,
-                    tint: Color(red: 0.98, green: 0.34, blue: 0.39),
                     kind: .protein
                 )
                 FoodMacroRing(
                     title: "Carbs",
                     current: Int(summary.totals.carbsGrams.rounded()),
                     target: summary.target.carbsGrams,
-                    tint: Color(red: 0.26, green: 0.52, blue: 0.95),
                     kind: .carbs
                 )
                 FoodMacroRing(
                     title: "Fats",
                     current: Int(summary.totals.fatGrams.rounded()),
                     target: summary.target.fatGrams,
-                    tint: Color(red: 0.98, green: 0.57, blue: 0.22),
                     kind: .fats
                 )
             }
@@ -1468,6 +1468,14 @@ private enum MacroNutrientKind {
     case carbs
     case fats
 
+    var tint: Color {
+        switch self {
+        case .protein: ReconTheme.accent
+        case .carbs: ReconTheme.accentBright
+        case .fats: ReconTheme.accent.opacity(0.72)
+        }
+    }
+
     var assetName: String {
         switch self {
         case .protein: "MacroProtein"
@@ -1481,7 +1489,6 @@ private struct FoodMacroRing: View {
     let title: String
     let current: Int
     let target: Int
-    let tint: Color
     let kind: MacroNutrientKind
 
     private var progress: Double {
@@ -1512,9 +1519,10 @@ private struct FoodMacroRing: View {
                     .stroke(ReconMainChrome.subdued.opacity(0.42), lineWidth: 4)
                 Circle()
                     .trim(from: 0, to: progress)
-                    .stroke(tint, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .stroke(kind.tint, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                MacroNutrientIcon(kind: kind, tint: tint)
+                MacroNutrientIcon(kind: kind)
+                    .frame(width: 25, height: 25)
             }
             .frame(width: 66, height: 66)
             .frame(maxWidth: .infinity)
@@ -1533,16 +1541,14 @@ private struct FoodMacroRing: View {
 
 private struct MacroNutrientIcon: View {
     let kind: MacroNutrientKind
-    let tint: Color
 
     var body: some View {
         Image(kind.assetName)
             .renderingMode(.template)
             .resizable()
             .scaledToFit()
-            .foregroundStyle(tint)
-            .frame(width: 25, height: 25)
-        .accessibilityHidden(true)
+            .foregroundStyle(kind.tint)
+            .accessibilityHidden(true)
     }
 }
 
@@ -1588,8 +1594,8 @@ private struct FastFoodEntryRow: View {
         switch entry.source {
         case .manual: ReconMainChrome.success
         case .photo: ReconMainChrome.info
-        case .barcode: .orange
-        case .text: .purple
+        case .barcode: ReconTheme.accent
+        case .text: ReconTheme.mutedRed
         }
     }
 }
@@ -1710,20 +1716,19 @@ private struct FoodUploadMetrics: View {
             }
 
             HStack(spacing: 8) {
-                metric(protein, color: .red)
-                metric(carbs, color: ReconMainChrome.info)
-                metric(fats, color: .orange)
+                metric(protein, kind: .protein)
+                metric(carbs, kind: .carbs)
+                metric(fats, kind: .fats)
             }
         }
         .font(.system(size: 10, weight: .semibold).monospacedDigit())
         .foregroundStyle(ReconMainChrome.secondary)
     }
 
-    private func metric(_ value: Int, color: Color) -> some View {
+    private func metric(_ value: Int, kind: MacroNutrientKind) -> some View {
         HStack(spacing: 3) {
-            Circle()
-                .fill(color)
-                .frame(width: 5, height: 5)
+            MacroNutrientIcon(kind: kind)
+                .frame(width: 10, height: 10)
             Text("\(value)g")
         }
     }
@@ -1743,15 +1748,15 @@ private struct FoodEntryThumbnail: View {
                 .frame(width: 56, height: 56)
 
             Circle()
-                .fill(Color.green.opacity(0.88))
+                .fill(MacroNutrientKind.protein.tint)
                 .frame(width: 19, height: 19)
                 .offset(x: -12, y: -9)
             Circle()
-                .fill(Color.orange.opacity(0.9))
+                .fill(MacroNutrientKind.carbs.tint)
                 .frame(width: 17, height: 17)
                 .offset(x: 12, y: -6)
             Circle()
-                .fill(Color.red.opacity(0.85))
+                .fill(MacroNutrientKind.fats.tint)
                 .frame(width: 15, height: 15)
                 .offset(x: 3, y: 14)
 

@@ -354,7 +354,7 @@ struct ProgressScreen: View {
                         .font(.headline.weight(.bold))
                         .frame(width: 46, height: 46)
                         .foregroundStyle(.white)
-                        .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                        .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Save weight")
@@ -503,7 +503,7 @@ struct ProgressScreen: View {
                             .font(.title2.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(width: 46, height: 46)
-                            .background(ReconTheme.accent, in: Circle())
+                            .background(ReconTheme.buttonFill, in: Circle())
                         VStack(alignment: .leading, spacing: 3) {
                             Text("ANATOMY GOAL")
                                 .font(.caption.weight(.bold))
@@ -573,7 +573,7 @@ struct ProgressScreen: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 16)
                 .frame(height: 50)
-                .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
         }
@@ -625,7 +625,7 @@ struct ProgressScreen: View {
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(ReconTheme.accent, in: RoundedRectangle(cornerRadius: 8))
+                    .background(ReconTheme.buttonFill, in: RoundedRectangle(cornerRadius: 8))
                 }
             }
         }
@@ -815,7 +815,7 @@ struct AppleHealthConnectionSection: View {
             if isConnected {
                 Label("Connected", systemImage: "checkmark.circle.fill")
                     .font(.headline)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(ReconTheme.success)
 
                 Button("Manage access") {
                     openAppSettings()
@@ -852,7 +852,7 @@ struct AppleHealthConnectionSection: View {
                         .font(.title3.weight(.bold))
                     HStack(spacing: 6) {
                         Circle()
-                            .fill(isConnected ? Color.green : Color.secondary)
+                            .fill(isConnected ? ReconTheme.success : Color.secondary)
                             .frame(width: 7, height: 7)
                         Text(statusTitle)
                             .font(.caption.weight(.bold))
